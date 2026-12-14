@@ -35,9 +35,9 @@ The owner is a non-developer.
 - Do NOT commit or modify `package.json` or `package-lock.json`. There is an unexplained
   Astro version bump (5.12.0 -> 5.16.6) sitting uncommitted; leave it alone until it is
   deliberately investigated (see Known issues #6).
-- Do NOT touch anything related to DNS or email. booking@triforcequartet.com forwards to
-  gmail via HostGator; the mail DNS records (MX, mail A record, SPF, DKIM) and the
-  HostGator account must stay exactly as they are.
+- Do NOT touch anything related to DNS or email. Email is hosted on Zoho (migrated from
+  HostGator), with booking@triforcequartet.com as the mailbox; the mail DNS records (MX,
+  mail A record, SPF, DKIM) and the Zoho account must stay exactly as they are.
 - Do NOT invent or reproduce testimonials, credentials, numbers, or venue names. Only
   state facts the owner confirms are true.
 
