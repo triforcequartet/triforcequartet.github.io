@@ -302,10 +302,25 @@ footer {
     padding: .25rem calc(var(--gap) * 2);
     display: flex;
     justify-content: space-between;
+    /* Let the three footer items wrap onto extra lines on narrow screens */
+    flex-wrap: wrap;
+    column-gap: 1rem;
 }
 
 footer a {
     color: white;
+    text-decoration: underline;
+}
+
+/* "Prefer email?" line near the top of the contact dialog */
+.dialog-email {
+    font-size: 1rem;
+    margin-top: .5rem;
+}
+
+.dialog-email a {
+    color: #0e5135; /* same green as the site's buttons */
+    font-weight: 600;
     text-decoration: underline;
 }
 

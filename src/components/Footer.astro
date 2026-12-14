@@ -1,4 +1,19 @@
 <footer>
     <p>Copyright &copy; {new Date().getFullYear()} Triforce Quartet</p>
+    <!-- Direct email fallback in case the contact form fails. The address is split into
+         data attributes and assembled by the script below, so spam bots scanning the
+         raw HTML don't see a plain "name@domain" address. Without JavaScript, the
+         readable "[at]/[dot]" version shows instead. -->
+    <p class="footer-email">Prefer email? <a class="email-link" data-user="booking" data-domain="triforcequartet.com">booking [at] triforcequartet [dot] com</a></p>
     <p>Site by <a href="#">Chris Rooke</a></p>
 </footer>
+
+<script>
+    // Turn every .email-link on the page (footer and contact dialog) into a real,
+    // clickable mailto link by joining its data-user and data-domain pieces.
+    document.querySelectorAll<HTMLAnchorElement>('.email-link').forEach((link) => {
+        const address = `${link.dataset.user}@${link.dataset.domain}`;
+        link.href = `mailto:${address}`;
+        link.textContent = address;
+    });
+</script>

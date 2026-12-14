@@ -31,6 +31,8 @@ const { title, main } = Astro.props;
 				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="000"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
 			</button>
 			<h2>Contact TQ</h2>
+			<!-- Direct email fallback; the link is assembled by the script in Footer.astro -->
+			<p class="dialog-email">Prefer email? <a class="email-link" data-user="booking" data-domain="triforcequartet.com">booking [at] triforcequartet [dot] com</a></p>
 			<!-- Contact form submissions go to the Zoho-hosted booking mailbox via FormSubmit -->
 			<form action="https://formsubmit.co/booking@triforcequartet.com" method="POST">
 				<label for="contact_name">Name <small>(required)</small></label>
