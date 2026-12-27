@@ -8,5 +8,5 @@ tickets: "https://super.magfest.org/attend/registration/"
 ---
 We are playing multiple times with other groups!
 
-- Thurs Jan 7 @ night: Playing strings for Anton Corazza
-- Sat Jan 9 @ night: Playing for part of Powerglove's set
+- Thurs Jan 7 @ 7:10 PM: Playing strings for Anton Corazza
+- Sat Jan 9 @ 9pm-ish: Playing with Powerglove for part of their set
