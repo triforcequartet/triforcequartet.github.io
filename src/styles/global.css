@@ -1058,6 +1058,63 @@ h2::before {
 }
 
 
+/* TESTIMONIALS (src/components/Testimonials.astro) */
+
+/* Card grid: one column on phones; on wider screens cards sit side by side and
+   automatically fill the row (2 quotes = halves, 3 quotes = thirds on desktop). */
+.testimonials {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--gap);
+    margin-top: 1rem;
+}
+
+/* Matches the album/event cards (white box, black border), plus a green accent
+   stripe on the left in the site's brand green. */
+.testimonial-card {
+    background-color: white;
+    border: .125rem solid black;
+    border-left: .5rem solid #0e5135;
+    padding: 1rem 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* keeps names lined up at the bottom of each card */
+}
+
+/* Two class names = more specific than the service pages' "blockquote" rule, so
+   these quotes look the same on the homepage and the weddings page. */
+.testimonial-card .testimonial-quote {
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+    font-style: italic;
+    margin: 0;
+}
+
+.testimonial-card .testimonial-name {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.375rem;
+    color: rgb(86,86,86);
+}
+
+.testimonial-name strong {
+    font-weight: 700;
+    color: black;
+}
+
+/* "Read all our reviews on WeddingWire" link under the cards */
+.testimonials-link {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 1.5rem;
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+
 /* Services */
 
 .services {

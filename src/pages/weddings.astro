@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
+import Testimonials from '../components/Testimonials.astro'; // testimonials section (see below)
 import { getCollection, type CollectionEntry } from 'astro:content';
 const weddings = await getCollection('weddings');
 const weddingsContent = await Promise.all(
@@ -18,6 +19,31 @@ const sortedWeddings = weddingsContent.sort(
   (a, b) => Number(a.data.section) - Number(b.data.section)
 );
 
+// Split off the last section (the closing "Check Availability" call-to-action) so the
+// testimonials can sit just above it, whatever the section numbers are.
+const mainSections = sortedWeddings.slice(0, -1);
+const finalSection = sortedWeddings.slice(-1);
+
+// Customer quotes shown in the weddings testimonials section. Quote text is copied
+// exactly from real reviews; do not reword. Add or remove entries here to change them.
+const weddingTestimonials = [
+  {
+    quote: `"We are not traditional video game music fans, but we love their Game of Thrones arrangements. The guys are all classically trained musicians and were able to play everything we requested with ease, including modern and Jewish music. They even made sure to time the songs so that the correct parts were playing as we walked down the aisle."`,
+    name: "Dana",
+    detail: "married 10/28/2017",
+  },
+  {
+    quote: `"As a composer myself, I had always wanted to write the composition for our first dance, which they were not only accommodating of, but enthusiastic when they heard about. I had also commissioned 2 other pieces for Chad to arrange and he did an incredible job! … we couldn't be more pleased, and they truly helped make our dream wedding just as we had envisioned!"`,
+    name: "Kalak & Shinx",
+    detail: "married 05/21/2024",
+  },
+  {
+    quote: `"Nothing can compare to live music at an outdoor ceremony. … Triforce completely won over the crowd with their video game music during cocktail hour. We heard so many people say, 'Is that Mario Brothers???' It was fantastic."`,
+    name: "Jenny",
+    detail: "married 10/11/2014",
+  },
+];
+
 ---
 
 <Layout title="Triforce Quartet" main="services">
@@ -33,7 +59,20 @@ const sortedWeddings = weddingsContent.sort(
     <button class="cta" data-contact-dialog>Check Availability</button>
   </section>
 	<!-- <Welcome /> -->
-    {sortedWeddings.map((wedding) => (
+    {mainSections.map((wedding) => (
+        <Section title={wedding.data.title}>
+            <wedding.Content />
+        </Section>
+    ))}
+    <!-- Testimonials: quotes come from weddingTestimonials at the top of this file. -->
+    <Testimonials
+      title="What Couples Are Saying"
+      id="testimonials"
+      testimonials={weddingTestimonials}
+      reviewLink="https://www.weddingwire.com/biz/triforce-quartet-alexandria/0b32e665bd66444b.html"
+    />
+    <!-- Closing call-to-action section, kept last. -->
+    {finalSection.map((wedding) => (
         <Section title={wedding.data.title}>
             <wedding.Content />
         </Section>

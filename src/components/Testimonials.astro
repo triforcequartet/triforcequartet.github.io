@@ -1,0 +1,27 @@
+---
+// Reusable testimonials section. Each page passes in its own list of quotes, so the
+// homepage and weddings page can show different reviews with the same look.
+//   title       – section heading
+//   id          – optional anchor id for the section
+//   testimonials – list of { quote, name, detail } (quote text is shown exactly as given)
+//   reviewLink  – optional URL for a "Read all our reviews on WeddingWire" link
+import Section from './Section.astro';
+const { title, id, testimonials, reviewLink } = Astro.props;
+---
+
+<Section title={title} id={id}>
+  <!-- Uses divs/figures instead of ul/li/p on purpose: the service pages have broad
+       list and paragraph styles that would otherwise reshape these cards. -->
+  <div class="testimonials">
+    {testimonials.map((t) => (
+      <figure class="testimonial-card">
+        <blockquote class="testimonial-quote">{t.quote}</blockquote>
+        <figcaption class="testimonial-name">— <strong>{t.name}</strong>, {t.detail}</figcaption>
+      </figure>
+    ))}
+  </div>
+  {/* Review link opens in a new tab; rel="noopener" is a standard safety setting for new-tab links. */}
+  {reviewLink && (
+    <a class="testimonials-link" href={reviewLink} target="_blank" rel="noopener">Read all our reviews on WeddingWire</a>
+  )}
+</Section>

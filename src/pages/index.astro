@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
+import Testimonials from '../components/Testimonials.astro'; // testimonials section (see below)
 import { getCollection, type CollectionEntry } from 'astro:content';
 const albums: CollectionEntry<'albums'>[] = await getCollection('albums');
 const bios = await getCollection('bios');
@@ -32,6 +33,21 @@ const featuredVideos = [
   {
     id: "z_qeCAsMlPI", // youtube.com/watch?v=z_qeCAsMlPI
     title: "See our entire live set from MAGFest 2026",
+  },
+];
+
+// Customer quotes shown in the homepage testimonials section. Quote text is copied
+// exactly from real reviews; do not reword. Add or remove entries here to change them.
+const homeTestimonials = [
+  {
+    quote: `"After being a fan of The Triforce Quartet for almost a decade, it was truly a dream come true to have them at our wedding! … he immediately agreed to custom-arrange a song for our first dance. … Even if you're not a nerd like us, they have a huge collection of non-VGM music to choose from, from classical to theater, pop, and everything in between. We cannot recommend The Triforce Quartet enough!"`,
+    name: "Madison",
+    detail: "married 11/16/2024",
+  },
+  {
+    quote: `"They had me in tears when they surprised us with a song they arranged specifically for OUR wedding."`,
+    name: "Barbara A.",
+    detail: "married 05/14/2016",
   },
 ];
 
@@ -162,7 +178,14 @@ const featuredVideos = [
       </article>
     ))}
     </ul>
-  </Section> 
+  </Section>
+  <!-- Testimonials: quotes come from homeTestimonials at the top of this file.
+       No WeddingWire link here on purpose (that link appears on the weddings page only). -->
+  <Testimonials
+    title="Testimonials"
+    id="testimonials"
+    testimonials={homeTestimonials}
+  />
   <Section title="About" id="about">
     <p>Triforce Quartet is a classically trained string quartet that specializes in playing video game music. Since forming in 2012, the group has released five full-length studio albums, drawn over 25 million streams on Spotify, and played over 200 live shows! They also earned two 2024 Wammie Award nominations for Best Classical Artist/Group and Best Classical Song (Super Smash Bros Ultimate - Main Theme).</p>
     <p>The Triforce Quartet began innocently as a short Zelda medley for an encore of a recital in early 2007, but the video of using traditional string quartet instruments to play VGM gained viral popularity later that summer. Thanks to this, cellist Chad Schwartz was able to combine his love for video games, along with years of classical training, to arrange a variety of video game themes that even non-gamers can enjoy. The four members of the Triforce Quartet take audience members on an unforgettable musical journey.</p>
