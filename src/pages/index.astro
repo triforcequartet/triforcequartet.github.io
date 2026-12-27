@@ -87,6 +87,35 @@ const homeTestimonials = [
     </ul>
   </Section>
 	<!-- <Welcome /> -->
+  <!-- Events comes before Music so upcoming shows appear higher on the page. -->
+  <Section title="Events" id="events">
+    <ul class="events">
+    {eventsWithContent.filter((event) => event.data.date > new Date()) // Filter future events
+      .sort((a, b) => a.data.date.getTime() - b.data.date.getTime()) // Soonest to furthest
+      .map((event) => (
+      <article class={`event-card${event.data.private ? ' event-private' : ''}`}>
+        <time class="event-date">
+          {/* Event dates are stored as UTC-midnight strings; using UTC here (instead of
+              the machine's local timezone) keeps the displayed day from shifting by one
+              depending on where/when the site is built or previewed. */}
+          <span class="event-date-number">{(event.data.date.getUTCDate())}</span>
+          <span class="event-date-month">{(event.data.date.toLocaleString('default', { month: 'short', timeZone: 'UTC' }))}</span>
+        </time>
+        <div class="event-details">
+          <h3 class="event-title">{event.data.title}</h2>
+          <p class="event-location">{event.data.location}</p>
+          <event.Content />
+          {event.data.private ? (
+            <button class="event-link" data-contact-dialog>Event Enquiry</button>
+          ) : (
+            <a class="event-link" href={event.data.tickets}>Get tickets</a>
+          )}
+
+        </div>
+      </article>
+    ))}
+    </ul>
+  </Section>
   <Section title="Music" id="music">
     <ul class="albums">
     {albums
@@ -148,34 +177,6 @@ const homeTestimonials = [
             </div>
           </article>
       </li>
-    ))}
-    </ul>
-  </Section>
-  <Section title="Events" id="events">
-    <ul class="events">
-    {eventsWithContent.filter((event) => event.data.date > new Date()) // Filter future events
-      .sort((a, b) => a.data.date.getTime() - b.data.date.getTime()) // Soonest to furthest
-      .map((event) => (
-      <article class={`event-card${event.data.private ? ' event-private' : ''}`}>
-        <time class="event-date">
-          {/* Event dates are stored as UTC-midnight strings; using UTC here (instead of
-              the machine's local timezone) keeps the displayed day from shifting by one
-              depending on where/when the site is built or previewed. */}
-          <span class="event-date-number">{(event.data.date.getUTCDate())}</span>
-          <span class="event-date-month">{(event.data.date.toLocaleString('default', { month: 'short', timeZone: 'UTC' }))}</span>
-        </time>
-        <div class="event-details">
-          <h3 class="event-title">{event.data.title}</h2>
-          <p class="event-location">{event.data.location}</p>
-          <event.Content />
-          {event.data.private ? (
-            <button class="event-link" data-contact-dialog>Event Enquiry</button>
-          ) : (
-            <a class="event-link" href={event.data.tickets}>Get tickets</a>
-          )}
-
-        </div>
-      </article>
     ))}
     </ul>
   </Section>
